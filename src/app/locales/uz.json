@@ -1,0 +1,127 @@
+{
+  "common": {
+    "search": "Qidirish",
+    "noResults": "Hech narsa topilmadi",
+    "add": "Qo'shish",
+    "save": "Saqlash",
+    "cancel": "Bekor qilish",
+    "edit": "Tahrirlash",
+    "delete": "O'chirish",
+    "clear": "Tozalash",
+    "deleteTitle": "O'chirishni tasdiqlang",
+    "deleteText": "\"{name}\" o'chiriladi. Davom etasizmi?",
+    "empty": "Ma'lumot yo'q",
+    "actions": "Amallar",
+    "columns": "Ustunlar",
+    "name": "Nomi",
+    "key": "Kalit (key)",
+    "order": "Tartib raqami",
+    "nameUz": "Nomi (o'zbekcha)",
+    "nameRu": "Nomi (ruscha)",
+    "nameCryl": "Nomi (kirill)",
+    "file": "Fayl tanlang",
+    "fileReady": "Fayl yuklandi",
+    "total": "Jami",
+    "limit": "Sahifadagi soni",
+    "previous": "Oldingi",
+    "next": "Keyingi",
+    "page": "Sahifa"
+  },
+  "errors": {
+    "network": "Internetga ulanib bo'lmadi",
+    "server": "Serverda xatolik",
+    "unknown": "Noma'lum xatolik",
+    "badCredentials": "Telefon raqam yoki parol xato",
+    "forbidden": "Sizda ruxsat yo'q",
+    "deactivated": "Akkaunt faol emas"
+  },
+  "toast": {
+    "created": "Qo'shildi",
+    "updated": "Saqlandi",
+    "deleted": "O'chirildi",
+    "extended": "Obuna uzaytirildi",
+    "sent": "Xabar yuborildi"
+  },
+  "validation": {
+    "required": "Maydonni to'ldiring",
+    "phone": "Telefon raqamni to'liq kiriting",
+    "key": "Faqat lotin harf, raqam va _ . : - belgilari"
+  },
+  "auth": {
+    "title": "Admin panelga kirish",
+    "phone": "Telefon raqam",
+    "password": "Parol",
+    "submit": "Kirish",
+    "show": "Parolni ko'rsatish",
+    "hide": "Parolni yashirish"
+  },
+  "layout": {
+    "logout": "Chiqish",
+    "account": "Profil",
+    "language": "Til",
+    "menu": "Menyu",
+    "theme": "Mavzuni almashtirish"
+  },
+  "menu": {
+    "businesses": "Bizneslar",
+    "businessList": "Bizneslar ro'yxati",
+    "access": "Ruxsatlar",
+    "modules": "Modullar",
+    "pages": "Sahifalar",
+    "permissions": "Permissionlar",
+    "references": "Ma'lumotnomalar",
+    "units": "O'lchov birliklari",
+    "currencies": "Valyutalar",
+    "regions": "Viloyatlar",
+    "towns": "Tumanlar",
+    "agents": "Agentlar",
+    "system": "Tizim",
+    "broadcast": "Xabarnoma yuborish"
+  },
+  "access": {
+    "icon": "Ikonka (SVG)",
+    "module": "Modul",
+    "page": "Sahifa",
+    "parent": "Ota sahifa",
+    "pagesCount": "Sahifalar soni",
+    "type": "Turi",
+    "PLATFORM": "Platforma",
+    "BUSINESS": "Biznes"
+  },
+  "reference": {
+    "symbol": "Belgisi",
+    "region": "Viloyat",
+    "code": "Agent kodi"
+  },
+  "business": {
+    "company": "Biznes nomi",
+    "address": "Manzil",
+    "agent": "Agent",
+    "location": "Hudud",
+    "users": "Userlar (limit)",
+    "status": "Obuna",
+    "endsAt": "Tugash sanasi",
+    "daysLeft": "{days} kun qoldi",
+    "ALL": "Barchasi",
+    "TRIAL": "Sinov",
+    "ACTIVE": "Faol",
+    "EXPIRED": "Tugagan",
+    "extend": "Obunani uzaytirish",
+    "days": "Kunlar soni",
+    "daysOption": "{days} kun",
+    "newEnd": "Yangi tugash sanasi",
+    "filter": "Obuna holati"
+  },
+  "broadcast": {
+    "hint": "Xabar barcha biznes egalariga yuboriladi",
+    "titleUz": "Sarlavha (o'zbekcha)",
+    "titleRu": "Sarlavha (ruscha)",
+    "titleCryl": "Sarlavha (kirill)",
+    "bodyUz": "Matn (o'zbekcha)",
+    "bodyRu": "Matn (ruscha)",
+    "bodyCryl": "Matn (kirill)",
+    "send": "Yuborish",
+    "confirm": "Xabar barcha biznes egalariga ketadi. Yuborilsinmi?",
+    "onlySuperadmin": "Faqat superadmin xabar yubora oladi"
+  }
+}
