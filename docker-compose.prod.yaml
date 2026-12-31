@@ -1,0 +1,6 @@
+services:
+  web:
+    container_name: uzko-admin-prod
+    image: ghcr.io/mukhammedal1/uzko_admin_panel:latest
+    ports:
+      - "127.0.0.1:3021:3000"

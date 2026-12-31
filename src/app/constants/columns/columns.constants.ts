@@ -23,3 +23,12 @@ export const BUSINESS_COLUMNS = {
   status: true,
   endsAt: true,
 };
+
+export const BUSINESS_PRODUCT_COLUMNS = {
+  variants: true,
+  purchase_price: true,
+  retail_price: true,
+  wholesale_price: true,
+  category: true,
+  date: true,
+};

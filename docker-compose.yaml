@@ -1,0 +1,4 @@
+services:
+  web:
+    image: ghcr.io/mukhammedal1/uzko_admin_panel:${TAG:-latest}
+    restart: unless-stopped

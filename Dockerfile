@@ -8,8 +8,11 @@ FROM --platform=$BUILDPLATFORM node:24-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-ARG NEXT_PUBLIC_API_URL
+ARG NEXT_PUBLIC_API_URL=/api/v1
+ARG API_PROXY_TARGET
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+ENV API_PROXY_TARGET=$API_PROXY_TARGET
+RUN test -n "$API_PROXY_TARGET" || (echo "API_PROXY_TARGET build arg is required" && exit 1)
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 

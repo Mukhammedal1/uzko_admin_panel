@@ -1,5 +1,7 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 import {
   AlertDialog,
   AlertDialogContent,
@@ -17,6 +19,7 @@ type BaseConfirmDialogProps = {
   confirmLabel: string;
   cancelLabel: string;
   destructive?: boolean;
+  children?: ReactNode;
   pending?: boolean;
   onConfirm: () => void;
   onClose: () => void;
@@ -29,6 +32,7 @@ export function BaseConfirmDialog({
   confirmLabel,
   cancelLabel,
   destructive,
+  children,
   pending,
   onConfirm,
   onClose,
@@ -40,6 +44,7 @@ export function BaseConfirmDialog({
           <AlertDialogTitle>{title}</AlertDialogTitle>
           <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
+        {children}
         <AlertDialogFooter>
           <Button type="button" variant="outline" size="lg" onClick={onClose}>
             {cancelLabel}

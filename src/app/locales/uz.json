@@ -25,7 +25,8 @@
     "limit": "Sahifadagi soni",
     "previous": "Oldingi",
     "next": "Keyingi",
-    "page": "Sahifa"
+    "page": "Sahifa",
+    "loading": "Yuklanmoqda..."
   },
   "errors": {
     "network": "Internetga ulanib bo'lmadi",
@@ -33,7 +34,9 @@
     "unknown": "Noma'lum xatolik",
     "badCredentials": "Telefon raqam yoki parol xato",
     "forbidden": "Sizda ruxsat yo'q",
-    "deactivated": "Akkaunt faol emas"
+    "deactivated": "Akkaunt faol emas",
+    "userExists": "Bu telefon raqam band",
+    "userLimit": "Userlar limiti to'lgan"
   },
   "toast": {
     "created": "Qo'shildi",
@@ -45,7 +48,9 @@
   "validation": {
     "required": "Maydonni to'ldiring",
     "phone": "Telefon raqamni to'liq kiriting",
-    "key": "Faqat lotin harf, raqam va _ . : - belgilari"
+    "key": "Faqat lotin harf, raqam va _ . : - belgilari",
+    "positiveInteger": "Musbat butun son kiriting",
+    "password": "Kamida 6 ta belgi, harf va raqam bo'lsin"
   },
   "auth": {
     "title": "Admin panelga kirish",
@@ -76,7 +81,8 @@
     "towns": "Tumanlar",
     "agents": "Agentlar",
     "system": "Tizim",
-    "broadcast": "Xabarnoma yuborish"
+    "broadcast": "Xabarnoma yuborish",
+    "businessProducts": "Biznes mahsulotlari"
   },
   "access": {
     "icon": "Ikonka (SVG)",
@@ -110,7 +116,44 @@
     "days": "Kunlar soni",
     "daysOption": "{days} kun",
     "newEnd": "Yangi tugash sanasi",
-    "filter": "Obuna holati"
+    "filter": "Obuna holati",
+    "permissions": "Ruxsatlar",
+    "user": "User",
+    "BUSINESS_OWNER": "Egasi",
+    "BUSINESS_EMPLOYEE": "Xodim",
+    "permissionsSelected": "{count} / {total} ta tanlangan",
+    "permissionsRequired": "Kamida bitta ruxsat tanlang",
+    "usersAndPermissions": "Userlar va ruxsatlar",
+    "account": "Login",
+    "newPassword": "Yangi parol",
+    "passwordKeep": "O'zgartirmaslik uchun bo'sh qoldiring",
+    "userActive": "User faol",
+    "sessionHint": "Telefon, parol o'zgarsa yoki user bloklansa, u tizimdan chiqariladi",
+    "maxUsers": "User limiti",
+    "state": "Holati",
+    "enabled": "Faol",
+    "blocked": "Bloklangan",
+    "products": "Mahsulotlar",
+    "activeProducts": "Faol",
+    "deletedProducts": "O'chirilgan",
+    "productName": "Mahsulot",
+    "variants": "Variantlar",
+    "category": "Kategoriya",
+    "createdAt": "Qo'shilgan",
+    "deletedAt": "O'chirilgan sana",
+    "selectPage": "Sahifadagilarni tanlash",
+    "deleteSelected": "Tanlanganlarni o'chirish ({count})",
+    "deleteAll": "Hammasini o'chirish",
+    "hardDelete": "Butunlay o'chirish",
+    "hardDeleteTitle": "Butunlay o'chirilsinmi?",
+    "hardDeleteText": "{count} ta mahsulot bazadan butunlay o'chadi. Qaytarib bo'lmaydi.",
+    "hardDeleteAllText": "«{name}» biznesining barcha o'chirilgan mahsulotlari (boshqa sahifa va qidiruvdagilar ham) bazadan butunlay o'chadi. Qaytarib bo'lmaydi.",
+    "forceDelete": "Kirim va sotuv tarixi borlarini ham o'chirish (kirim qatorlari yo'qoladi)",
+    "hardDeleteResult": "O'chirildi: {deleted}. Tarixi borligi uchun qoldi: {skipped}",
+    "purchase_price": "Kirim narxi",
+    "retail_price": "Chakana narx",
+    "wholesale_price": "Ulgurji narx",
+    "productsOnlySuperadmin": "Mahsulotlarni faqat superadmin ko'ra oladi"
   },
   "broadcast": {
     "hint": "Xabar barcha biznes egalariga yuboriladi",

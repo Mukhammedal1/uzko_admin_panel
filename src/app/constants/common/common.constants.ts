@@ -9,6 +9,9 @@ export const API_ERROR_MESSAGE_KEYS = {
   "Telefon raqam yoki parol xato": "badCredentials",
   "access denied!": "forbidden",
   "Your account is deactivated": "deactivated",
+  "User already exists": "userExists",
+  "User limit reached for this business": "userLimit",
 } as const;
 export const NAME_LANGUAGES = ["uz", "ru", "uz_cryl"] as const;
 export const DATE_FORMAT = "dd.MM.yyyy";
+export const NUMERIC_MAX_DIGITS = 15;

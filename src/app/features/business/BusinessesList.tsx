@@ -1,7 +1,7 @@
 "use client";
 
 import { format } from "date-fns";
-import { CalendarPlus } from "lucide-react";
+import { CalendarPlus, ShieldCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -17,14 +17,18 @@ import { BaseTableSaved } from "@/component/base/table/BaseTableSaved";
 import { Button } from "@/component/ui/button";
 import { useListState } from "@/composable/useListState";
 import {
+  BUSINESS_STATE_OPTIONS,
   SUBSCRIPTION_FILTERS,
   SUBSCRIPTION_TONES,
 } from "@/constants/business/business.constants";
 import { BUSINESS_COLUMNS } from "@/constants/columns/columns.constants";
 import { DATE_FORMAT } from "@/constants/common/common.constants";
+import { SUPERADMIN_ROLE } from "@/constants/layout/layout.constants";
 import { cn } from "@/lib/utils";
 import { BusinessExtendDialog } from "@/features/business/BusinessExtendDialog";
+import { BusinessPermissionsDialog } from "@/features/business/BusinessPermissionsDialog";
 import { useZodForm } from "@/plugins/react-hook-form";
+import { useMeQuery } from "@/rest/query/auth/auth.query";
 import {
   useBusinessesQuery,
   useExtendSubscriptionMutation,
@@ -48,15 +52,18 @@ export function BusinessesList() {
   const t = useTranslations("business");
   const tCommon = useTranslations("common");
   const tValidation = useTranslations("validation");
+  const me = useMeQuery();
   const businesses = useBusinessesQuery();
   const agents = agentQuery.useList();
   const regions = regionQuery.useList();
   const towns = townQuery.useList();
-  const update = useUpdateBusinessMutation();
+  const superadmin = me.data?.role === SUPERADMIN_ROLE;
+  const update = useUpdateBusinessMutation(superadmin);
   const remove = useRemoveBusinessMutation();
   const extend = useExtendSubscriptionMutation();
   const form = useZodForm(businessSchema);
 
+  const [permitting, setPermitting] = useState<Business | null>(null);
   const [filter, setFilter] = useState<string>("ALL");
   const [editing, setEditing] = useState<Business | null>(null);
   const [removing, setRemoving] = useState<Business | null>(null);
@@ -83,15 +90,28 @@ export function BusinessesList() {
       `${row.company_name} ${row.address ?? ""} ${agentName(row.agent_id)}`,
   );
 
-  const submit = form.handleSubmit((payload) => {
+  const submit = form.handleSubmit((values) => {
     if (!editing) return;
+    const { company_name, address, max_users, is_active } = values;
     update.mutate(
-      { id: editing.id, payload },
+      {
+        id: editing.id,
+        payload: {
+          company_name,
+          address,
+          ...(superadmin
+            ? {
+                max_users: Number(max_users),
+                is_active: is_active === "true",
+              }
+            : {}),
+        },
+      },
       { onSuccess: () => setEditing(null) },
     );
   });
 
-  const nameError = form.formState.errors.company_name?.message;
+  const errors = form.formState.errors;
 
   return (
     <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border bg-card">
@@ -148,6 +168,11 @@ export function BusinessesList() {
               cell: (row) => (
                 <div className="min-w-0">
                   <p className="truncate font-medium">{row.company_name}</p>
+                  {row.is_active ? null : (
+                    <p className="text-xs font-medium text-destructive">
+                      {t("blocked")}
+                    </p>
+                  )}
                   {row.address ? (
                     <p className="truncate text-xs text-muted-foreground">
                       {row.address}
@@ -208,9 +233,21 @@ export function BusinessesList() {
               key: "actions",
               header: tCommon("actions"),
               toggleable: false,
-              headerClassName: "w-36 text-right",
+              headerClassName: "w-44 text-right",
               cell: (row) => (
                 <div className="flex justify-end gap-1">
+                  {superadmin ? (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon-sm"
+                      aria-label={t("usersAndPermissions")}
+                      title={t("usersAndPermissions")}
+                      onClick={() => setPermitting(row)}
+                    >
+                      <ShieldCheck />
+                    </Button>
+                  ) : null}
                   <Button
                     type="button"
                     variant="outline"
@@ -227,6 +264,8 @@ export function BusinessesList() {
                       form.reset({
                         company_name: row.company_name,
                         address: row.address ?? "",
+                        max_users: String(row.max_users),
+                        is_active: row.is_active ? "true" : "false",
                       });
                       setEditing(row);
                     }}
@@ -248,6 +287,12 @@ export function BusinessesList() {
         onPageChange={list.setPage}
         onLimitChange={list.setLimit}
       />
+      {permitting ? (
+        <BusinessPermissionsDialog
+          business={permitting}
+          onClose={() => setPermitting(null)}
+        />
+      ) : null}
       {extending ? (
         <BusinessExtendDialog
           business={extending}
@@ -267,20 +312,54 @@ export function BusinessesList() {
         values={{
           company_name: form.watch("company_name") ?? "",
           address: form.watch("address") ?? "",
+          max_users: form.watch("max_users") ?? "",
+          is_active: form.watch("is_active") ?? "",
         }}
         errors={{
-          company_name: nameError ? tValidation("required") : undefined,
+          company_name: errors.company_name
+            ? tValidation("required")
+            : undefined,
+          max_users: errors.max_users
+            ? tValidation("positiveInteger")
+            : undefined,
         }}
         fields={[
           { name: "company_name", label: t("company"), required: true },
           { name: "address", label: t("address") },
+          ...(superadmin
+            ? [
+                {
+                  name: "max_users",
+                  label: t("maxUsers"),
+                  type: "number" as const,
+                  required: true,
+                },
+                {
+                  name: "is_active",
+                  label: t("state"),
+                  type: "select" as const,
+                  required: true,
+                  options: BUSINESS_STATE_OPTIONS.map((option) => ({
+                    value: option.value,
+                    label: t(option.labelKey),
+                  })),
+                },
+              ]
+            : []),
         ]}
         pending={update.isPending}
-        onChange={(name, value) =>
-          form.setValue(name as "company_name" | "address", value, {
-            shouldValidate: form.formState.isSubmitted,
-          })
-        }
+        onChange={(name, value) => {
+          const options = { shouldValidate: form.formState.isSubmitted };
+          if (name === "is_active") {
+            form.setValue(name, value === "false" ? "false" : "true", options);
+            return;
+          }
+          form.setValue(
+            name as "company_name" | "address" | "max_users",
+            value,
+            options,
+          );
+        }}
         onSubmit={submit}
         onClose={() => setEditing(null)}
       />

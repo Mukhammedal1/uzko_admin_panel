@@ -1,0 +1,6 @@
+services:
+  web:
+    container_name: uzko-admin-staging
+    image: ghcr.io/mukhammedal1/uzko_admin_panel:staging
+    ports:
+      - "127.0.0.1:3020:3000"

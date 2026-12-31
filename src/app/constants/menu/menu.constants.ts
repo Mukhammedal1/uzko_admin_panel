@@ -6,7 +6,10 @@ export const ADMIN_MENU: AdminMenuModule[] = [
   {
     key: "businesses",
     icon: Building2,
-    pages: [{ key: "list", labelKey: "businessList" }],
+    pages: [
+      { key: "list", labelKey: "businessList" },
+      { key: "products", labelKey: "businessProducts" },
+    ],
   },
   {
     key: "access",
